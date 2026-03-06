@@ -48,6 +48,7 @@ h6 {
 p {
   text-wrap: pretty;
 }
+
 h1,
 h2,
 h3,
@@ -66,69 +67,538 @@ table {
   isolation: isolate;
 }
 
+/* ─── Design tokens ─────────────────────────────────── */
+
+:root {
+  --color-primary: #718355;
+  --color-primary-light: #87986a;
+  --color-primary-hover: #8fab68;
+  --color-dark: #443730;
+  --color-dark-mid: #776256;
+  --color-bg: #faf9f7;
+  --color-sidebar: #f4f1ec;
+  --color-surface: #ffffff;
+  --color-muted: #999;
+  --color-border: #e5e0d8;
+  --color-overdue: #c0392b;
+  --color-overdue-bg: #fdf0ef;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --sidebar-width: 220px;
+  --sidebar-min: 180px;
+  --sidebar-max: 300px;
+
+  --shadow-dialog: 0 20px 60px -10px rgba(68, 55, 48, 0.18);
+  --shadow-sm: 0 1px 4px rgba(68, 55, 48, 0.08);
+}
+
+/* ─── Base ──────────────────────────────────────────── */
+
 html {
   font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  background: var(--color-bg);
+  color: var(--color-dark);
 }
+
+/* ─── Layout ────────────────────────────────────────── */
+
 .layout {
   display: flex;
   height: 100vh;
+  overflow: hidden;
 }
+
+/* ─── Sidebar ───────────────────────────────────────── */
+
 .sidebar {
   display: flex;
   flex-direction: column;
-  width: 20vw;
-  padding: 15px;
-  gap: 22px;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-min);
+  max-width: var(--sidebar-max);
+  resize: horizontal;
+  overflow: auto;
+  padding: 20px 12px 16px;
+  gap: 18px;
+  background-color: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  flex-shrink: 0;
 }
 
 .main-sidebar ul {
   padding: 0;
   list-style: none;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .main-sidebar li {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
-  font-size: 20px;
-  padding: 10px;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 10px;
   cursor: pointer;
+  border-radius: var(--radius-md);
+  color: var(--color-dark);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.main-sidebar li .material-symbols-outlined,
 .main-sidebar li i {
-  font-size: 28px;
+  font-size: 18px;
+  flex-shrink: 0;
+  color: var(--color-primary);
 }
 
 .main-sidebar li:hover {
-  background-color: #f0f0f0;
-  border-radius: 15px;
+  background-color: var(--color-border);
 }
 
-.projects-container p {
-  font-size: 28px;
+.main-sidebar li.active {
+  background-color: #e8ede0;
+  color: var(--color-primary);
 }
+
+/* Projects section */
+
+.projects-container {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.projects-container > p {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  padding: 0 4px;
+  margin-bottom: 6px;
+}
+
+.my-proyects ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.my-proyects li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.my-proyects .material-symbols-outlined {
+  color: var(--color-primary);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.my-proyects li span:nth-child(2) {
+  font-size: 13px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.my-proyects li:hover {
+  background-color: var(--color-border);
+}
+
+.project-delete-btn {
+  background-color: transparent;
+  border: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  margin-left: auto;
+  padding: 0;
+  line-height: 1;
+  color: var(--color-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.project-delete-btn .material-symbols-outlined {
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.my-proyects li:hover .project-delete-btn {
+  opacity: 1;
+}
+
+.project-delete-btn:hover .material-symbols-outlined {
+  color: var(--color-overdue);
+}
+
+/* Add project btn */
+
+.add-Project {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.add-Project button {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-dark-mid);
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s ease;
+}
+
+.add-Project button .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.add-Project button:hover {
+  background-color: var(--color-border);
+}
+
+/* ─── Content area ───────────────────────────────────── */
 
 .content {
   flex-grow: 1;
+  overflow-y: auto;
+  padding: 48px 64px 40px 48px;
 }
 
-.content {
-  margin: 100px 120px 30px 60px;
+/* Section titles */
+
+.All-section,
+.today-section,
+.Upcomming-section {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
 }
 
-/*dialog*/
+/* Filter bar */
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-bar label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.filter-select {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-dark);
+  font-size: 13px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--color-primary-light);
+}
+
+/* ─── Todo list ──────────────────────────────────────── */
+
+.todos-all-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-name {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-primary);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-name-2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 4px;
+}
+
+.project-name-2 + p {
+  font-size: 13px;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.todos-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Empty state ───────────────────────────────────── */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 8px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.empty-state .material-symbols-outlined {
+  font-size: 40px;
+  color: var(--color-border);
+}
+
+.empty-state p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.empty-state p strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #bbb;
+  margin-bottom: 2px;
+}
+
+/* ─── Todo item ─────────────────────────────────────── */
+
+.outside-div {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 10px;
+  border-radius: var(--radius-md);
+  transition: background 0.12s ease;
+  cursor: pointer;
+}
+
+.outside-div:hover {
+  background-color: #f3efea;
+}
+
+.outside-div:hover .todo-delete-btn,
+.outside-div:hover .todo-edit-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Checkbox */
+
+.check-div {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-primary-light);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s;
+  flex-shrink: 0;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-primary-light);
+  border-radius: 50%;
+}
+
+/* Info */
+
+.info-div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.text-div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.render-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.render-description {
+  font-size: 12.5px;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+/* Date / time */
+
+.dateTime-div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.dateTime-div .material-symbols-outlined {
+  font-size: 14px;
+}
+
+/* Expiration label */
+
+.expiration-div {
+  font-size: 11.5px;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* Overdue styles */
+
+.overdue .render-title {
+  color: var(--color-overdue);
+}
+
+.overdue .dateTime-div,
+.overdue .expiration-div {
+  color: var(--color-overdue);
+}
+
+.overdue .outside-div-inner {
+  background-color: var(--color-overdue-bg);
+}
+
+/* Completed */
+
+.completed .render-title {
+  text-decoration-line: line-through;
+  color: var(--color-primary-light);
+}
+
+.completed .render-description,
+.completed .dateTime-div,
+.completed .expiration-div {
+  color: #ccc;
+}
+
+/* Actions */
+
+.actions-div {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.todo-delete-btn,
+.todo-edit-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  background-color: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  line-height: 1;
+}
+
+.todo-delete-btn .material-symbols-outlined,
+.todo-edit-btn .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.todo-delete-btn:hover {
+  color: var(--color-overdue);
+}
+
+.todo-edit-btn:hover {
+  color: var(--color-primary);
+}
+
+/* ─── Dialog ────────────────────────────────────────── */
 
 dialog {
   border: none;
-  border-radius: 9px;
-  padding: 20px;
-  max-width: 1000px;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 560px;
   width: 50%;
-  background-color: #f0f0f0;
-  box-shadow: 0 0 #0000, 0 0 #0000, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-dialog);
   position: fixed;
   top: 50%;
   left: 50%;
@@ -143,413 +613,306 @@ dialog[open] {
   align-items: center;
 }
 
+dialog::backdrop {
+  background: rgba(68, 55, 48, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+/* Task form */
+
 .task-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#task-title {
+  border: none;
+  background-color: transparent;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-dark);
+  padding: 4px 0;
   width: 100%;
 }
 
-dialog::backdrop {
-  background: linear-gradient(
-    317deg,
-    rgba(164, 183, 92, 1) 2%,
-    rgba(171, 148, 126, 1) 49%,
-    rgba(255, 203, 105, 1) 97%
-  );
-  opacity: 0.4;
+#task-title::placeholder {
+  color: #ccc;
+}
+
+#task-title:focus {
+  outline: none;
 }
 
 .main-input {
   display: flex;
   flex-direction: column;
   width: 100%;
-}
-
-.task-form input[type="text"],
-.task-form input[type="date"],
-.task-form input[type="time"],
-.task-form select,
-.task-form textarea {
-  color: #443730;
-}
-
-.other-inputs {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  justify-items: start;
-  margin-bottom: 15px;
-  border-style: none none solid none;
-  border-color: #999;
-  border-width: 1px;
-  padding-bottom: 12px;
-  width: 100%;
-}
-
-.low-part {
-  display: flex;
-  width: 100%;
-}
-
-.btn-cancel {
-  margin-left: auto;
-  margin-right: 10px;
-}
-
-.char-count {
-  font-size: 14px;
-  color: #999;
-  text-align: end;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .main-input textarea {
   resize: none;
   overflow: hidden;
-  min-height: 25px;
+  min-height: 28px;
   width: 100%;
   line-height: 1.5;
-  padding: 10px;
-  font-size: 16px;
+  padding: 4px 0;
+  font-size: 13px;
   background-color: transparent;
   border: none;
+  color: var(--color-dark);
 }
 
-#task-title {
-  border-style: none;
-  background-color: transparent;
-  font-size: 28px;
+.main-input textarea::placeholder {
+  color: #ccc;
 }
 
-#task-title:focus,
-textarea:focus {
-  border: none;
+.main-input textarea:focus {
   outline: none;
+}
+
+.char-count {
+  font-size: 11px;
+  color: #ccc;
+  text-align: end;
+}
+
+.other-inputs {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .other-inputs input,
 .other-inputs select {
-  border-radius: 8px;
-  border: 1px solid grey;
-  height: 25px;
-  box-sizing: border-box;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  color: var(--color-dark);
+  background: var(--color-bg);
+  transition: border-color 0.15s;
+}
+
+.other-inputs input:focus,
+.other-inputs select:focus {
+  outline: none;
+  border-color: var(--color-primary-light);
+}
+
+.low-part {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-select {
+  flex: 1;
 }
 
 #project {
   border: none;
-  outline: grey;
-  padding: 2px 4px;
+  padding: 2px 0;
   background-color: transparent;
-  box-shadow: none;
+  font-size: 13px;
+  color: var(--color-primary);
+  font-weight: 500;
+  cursor: pointer;
 }
 
 #project:focus {
   outline: none;
-  border: none;
 }
 
 #btn-addTask,
 .btn-cancel {
-  border: 1px;
-  border-radius: 8px;
-  padding: 2px 12px;
-  font-weight: bold;
-  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 #btn-addTask {
-  background-color: #87986a;
-}
-
-.btn-cancel {
-  background-color: #443730;
+  background-color: var(--color-primary);
+  color: white;
 }
 
 #btn-addTask:hover {
-  background-color: #718355;
+  background-color: var(--color-primary-light);
+}
+
+.btn-cancel {
+  background-color: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
 }
 
 .btn-cancel:hover {
-  background-color: #776256;
-}
-/*Render todos*/
-
-.outside-div {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  margin: 20px 0px;
+  background-color: var(--color-bg);
 }
 
-/*checkbox*/
+/* Project form dialog */
 
-.check-div {
-  margin-top: 5px;
-}
-input[type="checkbox"] {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border: 2px solid #87986a;
-  border-radius: 50%; /* o 50% para circular */
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+#project-dialog {
+  max-width: 420px;
+  width: 90%;
 }
 
-input[type="checkbox"]:checked::before {
-  content: "";
-  display: block;
-  width: 12px;
-  height: 12px;
-  background-color: #87986a;
-  border-radius: 50%;
-}
-
-/*text*/
-
-.text-div {
-  margin-bottom: 12px;
-}
-.text-div .render-title {
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.text-div .render-description {
-  font-size: 15px;
-}
-
-/*datetime*/
-
-.dateTime-div .material-symbols-outlined {
-  font-size: 17px;
-}
-
-.dateTime-div {
-  display: flex;
-  font-size: 14px;
-}
-
-.dateTime-div span:last-of-type {
-  margin-left: 2px;
-}
-
-/*projects sidear*/
-
-.my-proyects ul {
-  list-style: none;
-  padding: 0;
-}
-
-.my-proyects li {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.my-proyects .material-symbols-outlined {
-  color: #87986a;
-}
-
-.my-proyects li span:last-child {
-  font-size: 18px;
-  margin-left: 5px;
-}
-
-.my-proyects li:hover {
-  background-color: #aaba90cc;
-  color: #f0f0f0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.project-name {
-  border-color: #718355;
-  border-width: 1px;
-  border-style: none none solid none;
-}
-
-.All-section {
-  font-size: 43px;
-  margin-bottom: 8px;
-  color: #718355;
-}
-
-/*project by project style*/
-
-.project-name-2 + p {
-  border-color: #718355;
-  border-width: 1px;
-  border-style: none none solid none;
-  padding-bottom: 16px;
-  font-size: 14px;
-}
-
-/*to-do completed*/
-
-.completed .render-title {
-  text-decoration-line: line-through;
-  color: #718355;
-}
-
-.completed .render-description,
-.completed .dateTime-div {
-  color: #999;
-}
-
-.outside-div:hover {
-  cursor: pointer;
-  background-color: #f3ededa1;
-  border-radius: 10px;
-}
-
-.outside-div:hover .todo-delete-btn,
-.outside-div:hover .todo-edit-btn {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/*btn editar cuando hovwer*/
-
-.todo-delete-btn,
-.todo-edit-btn {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-  background-color: transparent;
-  border-style: none;
-  color: #443730;
-  margin-top: 8px;
-}
-
-.todo-delete-btn .material-symbols-outlined,
-.todo-edit-btn .material-symbols-outlined {
-  font-size: 20px;
-}
-
-.todo-delete-btn:hover,
-.todo-edit-btn:hover {
-  color: #776256;
-}
-
-.actions-div {
-  margin-left: auto;
-  margin-right: 20px;
-}
-
-/*Add project*/
-.add-Project {
-  margin-top: auto;
-  margin-bottom: 5px;
-}
-.add-Project button {
-  background-color: transparent;
-  border-style: none;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 18px;
-  padding: 3px 6px;
-}
-
-.add-Project button:hover {
-  background-color: #f0f0f0;
-  border-radius: 15px;
-}
-
-/*project modal*/
 .project-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  width: 100%;
+}
+
+.information h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.information p {
+  font-size: 12.5px;
+  color: var(--color-muted);
 }
 
 .form-item {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .form-item label {
+  font-size: 12px;
   font-weight: 600;
-  color: #443730;
-}
-#project-name,
-#create-project {
-  border-radius: 5px;
+  color: var(--color-dark-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 #project-name {
-  border: 1px solid #443730;
-  padding: 2px 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 13.5px;
+  color: var(--color-dark);
+  background: var(--color-bg);
+  transition: border-color 0.15s;
 }
 
 #project-name:focus {
   outline: none;
-  border: 2px solid #776256;
+  border-color: var(--color-primary-light);
+}
+
+#project-description {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--color-dark);
+  background: var(--color-bg);
+  resize: none;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+#project-description:focus {
+  outline: none;
+  border-color: var(--color-primary-light);
 }
 
 #create-project {
   border: none;
-  background-color: #718355;
-  color: #f0f0f0;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: white;
   padding: 8px;
+  font-size: 13.5px;
   font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
 #create-project:hover {
-  background-color: #87986a;
-}
-.information {
-  color: #443730;
+  background-color: var(--color-primary-light);
 }
 
-#project-dialog {
-  max-width: 500px;
-  width: 50%;
+/* Confirm dialog */
+
+#confirm-dialog {
+  max-width: 380px;
+  width: 90%;
+  gap: 16px;
 }
 
-dialog[open] {
+.confirm-dialog-body {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  gap: 12px;
 }
 
-#project-description {
-  border-radius: 8px;
-  border: 1px solid #443730;
-  resize: none;
-  overflow: hidden;
+.confirm-dialog-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-dark);
 }
 
-.project-delete-btn {
-  background-color: transparent;
+.confirm-dialog-body p {
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-confirm-delete {
   border: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-  margin-left: auto;
-  font-size: 18px;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--color-overdue);
+  color: white;
+  transition: background 0.15s;
 }
 
-.my-proyects li:hover .project-delete-btn {
-  opacity: 1;
+.btn-confirm-delete:hover {
+  background-color: #a93226;
 }
 
- .project-delete-btn:hover{
-  color: #443730;
- }
+.btn-confirm-cancel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--color-muted);
+  transition: background 0.15s;
+}
 
-
- /*expiration div*/
-
- .expiration-div{
-  font-size: 12px;
-  color: #718355;
- }
-
- /*sidebar*/
-
- .sidebar{
-  background-color: #fdf8f8e1;
- }
+.btn-confirm-cancel:hover {
+  background-color: var(--color-bg);
+}

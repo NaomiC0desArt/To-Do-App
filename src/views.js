@@ -1,14 +1,47 @@
-import { renderTodos, renderTodosToday, renderTodosUpcoming } from "./ui.js";
+import {
+  renderTodos,
+  renderTodosToday,
+  renderTodosUpcoming,
+  createFilterBar,
+} from "./ui.js";
+
+function reRenderList(
+  renderFn,
+  projectsArr,
+  container,
+  listWrapper,
+  getFilters,
+) {
+  listWrapper.innerHTML = "";
+  renderFn(projectsArr, listWrapper, getFilters());
+}
 
 export function showToday(projectsArr, parentContainer) {
   parentContainer.innerHTML = "";
   const principalTitle = document.createElement("h2");
   principalTitle.textContent = "Today";
   principalTitle.classList.add("today-section");
-
   content.appendChild(principalTitle);
 
-  renderTodosToday(projectsArr, parentContainer);
+  const { getFilters, onChange } = createFilterBar(parentContainer, {
+    showProjectFilter: true,
+    showOverdueFilter: false,
+    showUpcomingRange: false,
+  });
+
+  const listWrapper = document.createElement("div");
+  parentContainer.appendChild(listWrapper);
+
+  const render = () =>
+    reRenderList(
+      renderTodosToday,
+      projectsArr,
+      parentContainer,
+      listWrapper,
+      getFilters,
+    );
+  onChange(render);
+  render();
 }
 
 export function showUpcoming(projectsArr, parentContainer) {
@@ -16,10 +49,27 @@ export function showUpcoming(projectsArr, parentContainer) {
   const principalTitle = document.createElement("h2");
   principalTitle.textContent = "Upcomming";
   principalTitle.classList.add("Upcomming-section");
-
   content.appendChild(principalTitle);
 
-  renderTodosUpcoming(projectsArr, parentContainer);
+  const { getFilters, onChange } = createFilterBar(parentContainer, {
+    showProjectFilter: true,
+    showOverdueFilter: false,
+    showUpcomingRange: true,
+  });
+
+  const listWrapper = document.createElement("div");
+  parentContainer.appendChild(listWrapper);
+
+  const render = () =>
+    reRenderList(
+      renderTodosUpcoming,
+      projectsArr,
+      parentContainer,
+      listWrapper,
+      getFilters,
+    );
+  onChange(render);
+  render();
 }
 
 export function showAll(projectsArr, parentContainer) {
@@ -30,5 +80,23 @@ export function showAll(projectsArr, parentContainer) {
 
   content.appendChild(principalTitle);
 
-  renderTodos(projectsArr, parentContainer);
+  const { getFilters, onChange } = createFilterBar(parentContainer, {
+    showProjectFilter: true,
+    showOverdueFilter: true,
+    showUpcomingRange: false,
+  });
+
+  const listWrapper = document.createElement("div");
+  parentContainer.appendChild(listWrapper);
+
+  const render = () =>
+    reRenderList(
+      renderTodos,
+      projectsArr,
+      parentContainer,
+      listWrapper,
+      getFilters,
+    );
+  onChange(render);
+  render();
 }
