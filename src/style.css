@@ -1,0 +1,555 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+table {
+  border-color: currentcolor;
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}
+
+html {
+  font-family: "Poppins", sans-serif;
+}
+.layout {
+  display: flex;
+  height: 100vh;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 20vw;
+  padding: 15px;
+  gap: 22px;
+}
+
+.main-sidebar ul {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+.main-sidebar li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.main-sidebar li i {
+  font-size: 28px;
+}
+
+.main-sidebar li:hover {
+  background-color: #f0f0f0;
+  border-radius: 15px;
+}
+
+.projects-container p {
+  font-size: 28px;
+}
+
+.content {
+  flex-grow: 1;
+}
+
+.content {
+  margin: 100px 120px 30px 60px;
+}
+
+/*dialog*/
+
+dialog {
+  border: none;
+  border-radius: 9px;
+  padding: 20px;
+  max-width: 1000px;
+  width: 50%;
+  background-color: #f0f0f0;
+  box-shadow: 0 0 #0000, 0 0 #0000, 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.task-form {
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: linear-gradient(
+    317deg,
+    rgba(164, 183, 92, 1) 2%,
+    rgba(171, 148, 126, 1) 49%,
+    rgba(255, 203, 105, 1) 97%
+  );
+  opacity: 0.4;
+}
+
+.main-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.task-form input[type="text"],
+.task-form input[type="date"],
+.task-form input[type="time"],
+.task-form select,
+.task-form textarea {
+  color: #443730;
+}
+
+.other-inputs {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-items: start;
+  margin-bottom: 15px;
+  border-style: none none solid none;
+  border-color: #999;
+  border-width: 1px;
+  padding-bottom: 12px;
+  width: 100%;
+}
+
+.low-part {
+  display: flex;
+  width: 100%;
+}
+
+.btn-cancel {
+  margin-left: auto;
+  margin-right: 10px;
+}
+
+.char-count {
+  font-size: 14px;
+  color: #999;
+  text-align: end;
+}
+
+.main-input textarea {
+  resize: none;
+  overflow: hidden;
+  min-height: 25px;
+  width: 100%;
+  line-height: 1.5;
+  padding: 10px;
+  font-size: 16px;
+  background-color: transparent;
+  border: none;
+}
+
+#task-title {
+  border-style: none;
+  background-color: transparent;
+  font-size: 28px;
+}
+
+#task-title:focus,
+textarea:focus {
+  border: none;
+  outline: none;
+}
+
+.other-inputs input,
+.other-inputs select {
+  border-radius: 8px;
+  border: 1px solid grey;
+  height: 25px;
+  box-sizing: border-box;
+}
+
+#project {
+  border: none;
+  outline: grey;
+  padding: 2px 4px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+#project:focus {
+  outline: none;
+  border: none;
+}
+
+#btn-addTask,
+.btn-cancel {
+  border: 1px;
+  border-radius: 8px;
+  padding: 2px 12px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+
+#btn-addTask {
+  background-color: #87986a;
+}
+
+.btn-cancel {
+  background-color: #443730;
+}
+
+#btn-addTask:hover {
+  background-color: #718355;
+}
+
+.btn-cancel:hover {
+  background-color: #776256;
+}
+/*Render todos*/
+
+.outside-div {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  margin: 20px 0px;
+}
+
+/*checkbox*/
+
+.check-div {
+  margin-top: 5px;
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #87986a;
+  border-radius: 50%; /* o 50% para circular */
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: #87986a;
+  border-radius: 50%;
+}
+
+/*text*/
+
+.text-div {
+  margin-bottom: 12px;
+}
+.text-div .render-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.text-div .render-description {
+  font-size: 15px;
+}
+
+/*datetime*/
+
+.dateTime-div .material-symbols-outlined {
+  font-size: 17px;
+}
+
+.dateTime-div {
+  display: flex;
+  font-size: 14px;
+}
+
+.dateTime-div span:last-of-type {
+  margin-left: 2px;
+}
+
+/*projects sidear*/
+
+.my-proyects ul {
+  list-style: none;
+  padding: 0;
+}
+
+.my-proyects li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.my-proyects .material-symbols-outlined {
+  color: #87986a;
+}
+
+.my-proyects li span:last-child {
+  font-size: 18px;
+  margin-left: 5px;
+}
+
+.my-proyects li:hover {
+  background-color: #aaba90cc;
+  color: #f0f0f0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.project-name {
+  border-color: #718355;
+  border-width: 1px;
+  border-style: none none solid none;
+}
+
+.All-section {
+  font-size: 43px;
+  margin-bottom: 8px;
+  color: #718355;
+}
+
+/*project by project style*/
+
+.project-name-2 + p {
+  border-color: #718355;
+  border-width: 1px;
+  border-style: none none solid none;
+  padding-bottom: 16px;
+  font-size: 14px;
+}
+
+/*to-do completed*/
+
+.completed .render-title {
+  text-decoration-line: line-through;
+  color: #718355;
+}
+
+.completed .render-description,
+.completed .dateTime-div {
+  color: #999;
+}
+
+.outside-div:hover {
+  cursor: pointer;
+  background-color: #f3ededa1;
+  border-radius: 10px;
+}
+
+.outside-div:hover .todo-delete-btn,
+.outside-div:hover .todo-edit-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/*btn editar cuando hovwer*/
+
+.todo-delete-btn,
+.todo-edit-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  background-color: transparent;
+  border-style: none;
+  color: #443730;
+  margin-top: 8px;
+}
+
+.todo-delete-btn .material-symbols-outlined,
+.todo-edit-btn .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.todo-delete-btn:hover,
+.todo-edit-btn:hover {
+  color: #776256;
+}
+
+.actions-div {
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+/*Add project*/
+.add-Project {
+  margin-top: auto;
+  margin-bottom: 5px;
+}
+.add-Project button {
+  background-color: transparent;
+  border-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  padding: 3px 6px;
+}
+
+.add-Project button:hover {
+  background-color: #f0f0f0;
+  border-radius: 15px;
+}
+
+/*project modal*/
+.project-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-item label {
+  font-weight: 600;
+  color: #443730;
+}
+#project-name,
+#create-project {
+  border-radius: 5px;
+}
+
+#project-name {
+  border: 1px solid #443730;
+  padding: 2px 4px;
+}
+
+#project-name:focus {
+  outline: none;
+  border: 2px solid #776256;
+}
+
+#create-project {
+  border: none;
+  background-color: #718355;
+  color: #f0f0f0;
+  padding: 8px;
+  font-weight: 600;
+}
+
+#create-project:hover {
+  background-color: #87986a;
+}
+.information {
+  color: #443730;
+}
+
+#project-dialog {
+  max-width: 500px;
+  width: 50%;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#project-description {
+  border-radius: 8px;
+  border: 1px solid #443730;
+  resize: none;
+  overflow: hidden;
+}
+
+.project-delete-btn {
+  background-color: transparent;
+  border: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  margin-left: auto;
+  font-size: 18px;
+}
+
+.my-proyects li:hover .project-delete-btn {
+  opacity: 1;
+}
+
+ .project-delete-btn:hover{
+  color: #443730;
+ }
+
+
+ /*expiration div*/
+
+ .expiration-div{
+  font-size: 12px;
+  color: #718355;
+ }
+
+ /*sidebar*/
+
+ .sidebar{
+  background-color: #fdf8f8e1;
+ }
