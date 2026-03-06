@@ -9,20 +9,68 @@ import {
   updateProjectSelect,
   setDialogMode,
   dialogMode,
+  editingTodoId,
 } from "./ui";
 import { showToday, showUpcoming, showAll } from "./views";
 
 const container = document.querySelector(".content");
 
+let confirmCallback = null;
+
+function setupConfirmDialog() {
+  // Inject confirm dialog HTML if not present
+  if (!document.getElementById("confirm-dialog")) {
+    const dialog = document.createElement("dialog");
+    dialog.id = "confirm-dialog";
+    dialog.innerHTML = `
+      <div class="confirm-dialog-body">
+        <h3 id="confirm-title">Are you sure?</h3>
+        <p id="confirm-message"></p>
+        <div class="confirm-actions">
+          <button class="btn-confirm-cancel">Cancel</button>
+          <button class="btn-confirm-delete">Delete</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(dialog);
+
+    dialog
+      .querySelector(".btn-confirm-cancel")
+      .addEventListener("click", () => {
+        dialog.close();
+        confirmCallback = null;
+      });
+
+    dialog
+      .querySelector(".btn-confirm-delete")
+      .addEventListener("click", () => {
+        dialog.close();
+        if (typeof confirmCallback === "function") {
+          confirmCallback();
+          confirmCallback = null;
+        }
+      });
+  }
+}
+
+function showConfirm(title, message, onConfirm) {
+  const dialog = document.getElementById("confirm-dialog");
+  document.getElementById("confirm-title").textContent = title;
+  document.getElementById("confirm-message").textContent = message;
+  confirmCallback = onConfirm;
+  dialog.showModal();
+}
+
 export function setupEventListeners() {
+  setupConfirmDialog();
   setupFormEvents();
   setupButtonEvents();
   setupProjectEvents();
   setupTodoEvents();
 }
 
+//form
 function setupFormEvents() {
-  // Event del formulario de tareas
   const form = document.querySelector(".task-form");
 
   form.addEventListener("submit", (e) => {
@@ -31,17 +79,11 @@ function setupFormEvents() {
     //getting the values
     const data = getFormData();
 
-    console.log(data);
-
     if (dialogMode === "create") {
       addTodo(data);
-      console.log("Tarea agregada con éxito");
-    }
-    if (dialogMode === "edit") {
+    } else if (dialogMode === "edit") {
       updateTodo(editingTodoId, data);
     }
-
-    console.log(todos);
 
     closeDialog("todo");
     form.reset();
@@ -55,16 +97,12 @@ function setupFormEvents() {
     closeDialog("todo");
   });
   // Event del textarea (contador)
-
   const charCount = document.getElementById("charCount");
   const textarea = document.getElementById("description");
   const maxLength = textarea.getAttribute("maxlength");
 
   textarea.addEventListener("input", () => {
-    const currentLength = textarea.value.length;
-
-    // Update character count display
-    charCount.textContent = `${currentLength}/${maxLength}`;
+    charCount.textContent = `${textarea.value.length}/${maxLength}`;
   });
 
   textarea.addEventListener("input", function () {
@@ -74,8 +112,6 @@ function setupFormEvents() {
 }
 
 function setupButtonEvents() {
-  // Botones de sidebar (All, Today, etc.)
-
   document.getElementById("addTaskBtn").onclick = showAddTask;
 
   document.getElementById("upcomingBtn").onclick = () => {
@@ -99,7 +135,6 @@ function setupButtonEvents() {
     openDialog("project");
   });
 
-  //dialog project??
   const dialogProject = document.querySelector("#project-dialog");
   dialogProject.addEventListener("click", (e) => {
     if (e.target === dialogProject) {
@@ -113,14 +148,13 @@ function setupProjectEvents() {
   const projectContainer = document.querySelector(".my-proyects");
 
   projectContainer.addEventListener("click", (e) => {
-    const projectItem = e.target.closest(".project-item");
+    if (e.target.closest(".project-delete-btn")) return;
 
+    const projectItem = e.target.closest(".project-item");
     if (!projectItem) return;
 
     container.innerHTML = "";
     renderTodosByProject(projectItem.dataset.id, container);
-
-    console.log("projecto: ", projectItem.dataset.id);
   });
 
   // Eliminar proyecto
@@ -128,12 +162,25 @@ function setupProjectEvents() {
     const deleteBtn = e.target.closest(".project-delete-btn");
     if (!deleteBtn) return;
 
+    e.stopPropagation();
+
     const projectItem = deleteBtn.closest(".project-item");
     if (!projectItem) return;
 
-    deleteProject(projectItem.dataset.id);
-    renderProjects(projects);
-    showAll(projects, container);
+    const projectId = projectItem.dataset.id;
+    const projectName =
+      projectItem.querySelector("span:nth-child(2)")?.textContent ??
+      "this project";
+
+    showConfirm(
+      `Delete "${projectName}"?`,
+      "All tasks in this project will also be permanently deleted. This cannot be undone.",
+      () => {
+        deleteProject(projectId);
+        renderProjects(projects);
+        showAll(projects, container);
+      },
+    );
   });
 
   //agregar proyecto
@@ -148,7 +195,6 @@ function setupProjectEvents() {
     addProject(name, description);
     updateProjectSelect();
     closeDialog("project");
-
     projectForm.reset();
     renderProjects(projects);
   });
@@ -157,6 +203,12 @@ function setupProjectEvents() {
 function setupTodoEvents() {
   // Completar todo
   container.addEventListener("click", (e) => {
+    if (
+      e.target.closest(".todo-edit-btn") ||
+      e.target.closest(".todo-delete-btn")
+    )
+      return;
+
     const todoDiv = e.target.closest(".outside-div");
     if (!todoDiv) return;
 
@@ -171,14 +223,14 @@ function setupTodoEvents() {
 
   container.addEventListener("change", (e) => {
     const todoDiv = e.target.closest(".outside-div");
-    let id = todoDiv.dataset.id;
+    if (!todoDiv) return;
 
-    const updateTodo = updateStatus(id);
+    const updated = updateStatus(todoDiv.dataset.id);
+    if (!updated) return;
 
-    if (!updateTodo) return;
-
-    if (updateTodo.isComplete) {
+    if (updated.isComplete) {
       todoDiv.classList.add("completed");
+      todoDiv.classList.remove("overdue");
     } else {
       todoDiv.classList.remove("completed");
     }
@@ -188,16 +240,15 @@ function setupTodoEvents() {
     const todoEditBtn = e.target.closest(".todo-edit-btn");
     if (!todoEditBtn) return;
 
+    e.stopPropagation();
+
     const todoId = todoEditBtn.closest(".outside-div").dataset.id;
     const todo = todos.find((t) => t.id === todoId);
 
     setDialogMode("edit", todoId);
-
     mapearDatos(todo);
     closeAllDialogs();
     openDialog("todo");
-
-    console.log("edita: ", todoId);
   });
 
   // Eliminar todo
@@ -205,9 +256,9 @@ function setupTodoEvents() {
     const todoDeleteBtn = e.target.closest(".todo-delete-btn");
     if (!todoDeleteBtn) return;
 
-    const todoId = todoDeleteBtn.closest(".outside-div").dataset.id;
+    e.stopPropagation();
 
-    console.log("elimina: ", todoId);
+    const todoId = todoDeleteBtn.closest(".outside-div").dataset.id;
     deleteTodo(todoId);
     //need to change this bcs i need to change the funtion for rendering
     todoDeleteBtn.closest(".outside-div").remove();
