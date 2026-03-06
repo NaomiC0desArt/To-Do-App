@@ -19,6 +19,10 @@ module.exports = {
         test: /\.css$/i,
         use: ["style-loader", "css-loader"],
       },
+      {
+        test: /\.(woff|woff2|eot|ttf|svg)$/i,
+        type: "asset/resource",
+      },
     ],
   },
 };
