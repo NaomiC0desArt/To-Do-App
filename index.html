@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TO-DO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+  <script defer src="main.js"></script></head>
+  <body>
+    <dialog id="create-dialog">
+      <form class="task-form">
+        <div class="main-input">
+          <div class="user-input">
+            <input
+              type="text"
+              name="title"
+              id="task-title"
+              placeholder="Title"
+              required
+            />
+          </div>
+          <div class="user-input">
+            <textarea
+              id="description"
+              maxlength="225"
+              placeholder="Description..."
+            ></textarea>
+            <div class="progress">
+              <div class="char-count" id="charCount">0/225</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="other-inputs">
+          <div class="user-input">
+            <input type="date" name="task-limit" id="date" required />
+          </div>
+
+          <div class="user-input">
+            <input type="time" name="hour-limit" id="hour" />
+          </div>
+
+          <div class="user-input">
+            <select name="priority" id="priority">
+              <option value="">Priotity</option>
+              <option value="high">High</option>
+              <option value="average">Average</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="low-part">
+          <div class="project-select">
+            <select name="project" id="project"></select>
+          </div>
+
+          <button type="button" class="btn-cancel">Cancel</button>
+          <button type="submit" id="btn-addTask">Add task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="project-dialog">
+      <form class="project-form">
+        <div class="information">
+          <h2>Create project</h2>
+          <p>Create a new project to organaize your todos.</p>
+        </div>
+
+        <div class="form-item">
+          <label for="project-name">Project name</label>
+          <input type="text" name="project-name" id="project-name" />
+        </div>
+        <div class="form-item">
+          <label for="project-description">Description</label>
+          <textarea
+            maxlength="225"
+            id="project-description"
+            placeholder="What kind of tasks are you going to put in this project?"
+          ></textarea>
+        </div>
+        <button id="create-project">Create</button>
+      </form>
+    </dialog>
+
+    <div class="layout">
+      <div class="sidebar">
+        <div class="main-sidebar">
+          <ul>
+            <li id="addTaskBtn">
+              <i class="bi bi-plus-circle-fill"></i> Add Task
+            </li>
+            <li id="todayBtn"><i class="bi bi-calendar-date"></i>Today</li>
+            <li id="upcomingBtn">
+              <i class="bi bi-calendar3-week"></i>Upcoming
+            </li>
+            <li id="allBtn"><i class="bi bi-inbox-fill"></i>All</li>
+          </ul>
+        </div>
+
+        <div class="projects-container">
+          <p>My Projects</p>
+          <div class="my-proyects"></div>
+        </div>
+
+        <div class="add-Project">
+          <button id="create-project-btn">
+            <span class="material-symbols-outlined"> add </span>Add project
+          </button>
+        </div>
+      </div>
+
+      <div id="content" class="content">
+        <h2>Bienvenido</h2>
+        <p>Selecciona una opción del menú.</p>
+      </div>
+    </div>
+  </body>
+</html>
